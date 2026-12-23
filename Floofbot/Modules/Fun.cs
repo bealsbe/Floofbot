@@ -192,7 +192,7 @@ namespace Floofbot.Modules
         {
             try
             {
-                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://randomfox.ca/floof", "file");
+                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://randomfox.ca/floof", "image");
                 if (!string.IsNullOrEmpty(fileUrl) && Uri.IsWellFormedUriString(fileUrl, UriKind.Absolute))
                 {
                     await SendAnimalEmbed(":fox:", fileUrl);
