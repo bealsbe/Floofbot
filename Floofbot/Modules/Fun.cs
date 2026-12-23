@@ -144,7 +144,7 @@ namespace Floofbot.Modules
         {
             try
             {
-                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://aws.random.cat/meow", "file");
+                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://api.getcat.dev/", "url");
                 if (!string.IsNullOrEmpty(fileUrl) && Uri.IsWellFormedUriString(fileUrl, UriKind.Absolute))
                 {
                     await SendAnimalEmbed(":cat:", fileUrl);
@@ -192,7 +192,7 @@ namespace Floofbot.Modules
         {
             try
             {
-                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://wohlsoft.ru/images/foxybot/randomfox.php", "file");
+                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://randomfox.ca/floof", "file");
                 if (!string.IsNullOrEmpty(fileUrl) && Uri.IsWellFormedUriString(fileUrl, UriKind.Absolute))
                 {
                     await SendAnimalEmbed(":fox:", fileUrl);
