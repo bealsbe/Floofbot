@@ -144,7 +144,12 @@ namespace Floofbot.Modules
         {
             try
             {
-                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://aws.random.cat/meow", "file");
+                using var client = new System.Net.Http.HttpClient();
+                string json = await client.GetStringAsync("https://api.thecatapi.com/v1/images/search");
+
+                using var doc = JsonDocument.Parse(json);
+                string fileUrl = doc.RootElement[0].GetProperty("url").GetString();
+
                 if (!string.IsNullOrEmpty(fileUrl) && Uri.IsWellFormedUriString(fileUrl, UriKind.Absolute))
                 {
                     await SendAnimalEmbed(":cat:", fileUrl);
@@ -158,9 +163,9 @@ namespace Floofbot.Modules
             {
                 await Context.Channel.SendMessageAsync("The cat command is currently unavailable");
                 Log.Error(ex.ToString());
-                return;
             }
         }
+
 
         [Command("dog")]
         [Summary("Responds with a random dog")]
@@ -192,7 +197,7 @@ namespace Floofbot.Modules
         {
             try
             {
-                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://wohlsoft.ru/images/foxybot/randomfox.php", "file");
+                string fileUrl = await ApiFetcher.RequestEmbeddableUrlFromApi("https://randomfox.ca/floof", "image");
                 if (!string.IsNullOrEmpty(fileUrl) && Uri.IsWellFormedUriString(fileUrl, UriKind.Absolute))
                 {
                     await SendAnimalEmbed(":fox:", fileUrl);

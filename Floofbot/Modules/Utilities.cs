@@ -121,21 +121,31 @@ namespace Floofbot
         }
 
         [Command("echo")]
+        [Summary("Repeats a text message directly in a specific channel")]
+        [RequireContext(ContextType.Guild)]
+        [RequireUserPermission(GuildPermission.ManageMessages)]
+        public async Task EchoMessage(ITextChannel targetChannel, [Remainder] string message = null)
+        {
+            if (!string.IsNullOrWhiteSpace(message))
+            {
+                await targetChannel.SendMessageAsync(message);
+                await Context.Channel.DeleteMessageAsync(Context.Message.Id);
+            }
+            else
+            {
+                await Context.Channel.SendMessageAsync("Usage: `.echo [#channel] [message]`");
+            }
+        }
+
+        [Command("echo")]
         [Summary("Repeats a text message directly")]
         [RequireContext(ContextType.Guild)]
         [RequireUserPermission(GuildPermission.ManageMessages)]
         public async Task EchoMessage([Remainder] string message = null)
         {
-            if (message != null)
-            {
-                await Context.Channel.SendMessageAsync(message);
-                await Context.Channel.DeleteMessageAsync(Context.Message.Id);
-            }
-            else
-            {
-                await Context.Channel.SendMessageAsync("Usage: `.echo [message]`");
-            }
+            await EchoMessage(Context.Channel as ITextChannel, message);
         }
+
 
         [Command("serverinfo")]
         [Summary("Returns information about the current server")]
